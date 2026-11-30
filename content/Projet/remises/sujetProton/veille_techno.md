@@ -103,7 +103,17 @@ Les informations trouvés dans ce dépôt concorde avec les recherches des LLM, 
 ---
 
 ## 5. Corpus pour les notes de cours
-*(À compléter : lister les sources primaires retenues — documentations, dépôts, billets d'ingénierie — et justifier leur choix.)*
+
+Voici les sources primaires que j'ai retenues pour rédiger les notes de cours :
+
+- **[ValveSoftware/Proton](https://github.com/ValveSoftware/Proton)** : c'est le dépôt officiel de Valve. Je l'utilise comme base principale pour expliquer comment Proton fonctionne et comment ses composants sont assemblés.
+- **[Documentation Steamworks (Proton)](https://partner.steamgames.com/doc/steamdeck/proton)** : documentation officielle de Valve pour expliquer l'intégration avec Steam, le Steam Deck et le support des anti-triches (EAC, BattlEye).
+- **[Documentation WineHQ](https://gitlab.winehq.org/wine/wine/-/wikis/home)** : pour bien expliquer la base Wine, la traduction des appels Windows vers Linux et le fonctionnement des préfixes Wine.
+- **[Dépôt officiel DXVK](https://github.com/doitsujin/dxvk)** et **[VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton)** : les deux dépôts officiels qui permettent d'expliquer la traduction graphique de DirectX (9 à 12) vers Vulkan.
+- **[Spécification Vulkan (Khronos)](https://registry.khronos.org/vulkan/)** : référence officielle sur Vulkan pour expliquer pourquoi Proton passe par cette API plutôt qu'OpenGL.
+- **[Documentation noyau Linux (`ntsync`)](https://docs.kernel.org/userspace-api/ntsync.html)** : source officielle du noyau Linux pour expliquer simplement la synchronisation des threads Windows sous Linux.
+
+J'ai choisi ces sources parce que ce sont toutes des documentations officielles directement liées aux composants de Proton. Elles sont fiables, à jour et couvrent chaque partie importante de l'architecture sans passer par des articles secondaires.
 
 ---
 
