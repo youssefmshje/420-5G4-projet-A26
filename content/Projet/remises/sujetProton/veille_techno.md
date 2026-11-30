@@ -62,10 +62,31 @@ Au lieu d'émuler un CPU ou Windows au complet, Proton **traduit à la volée** 
 ---
 
 ## 3. Comparaison méthodologique
-*(À compléter : comparer cette synthèse avec une recherche manuelle directe — documentation officielle, dépôts GitHub, moteurs de recherche — et/ou un second LLM.)*
-- Moteurs de recherche : DuckDuckGo 
-- Documentation : https://mundobytes.com/fr/Qu%27est-ce-que-Proton-de-Valve-et-comment-r%C3%A9volutionne-t-il-le-jeu-sur-Linux%C2%A0/ , https://en.wikipedia.org/wiki/Proton_(software)
-- Github : https://github.com/ValveSoftware/Proton
+
+### Deuxième modèle testé
+- **Assistant / Modèle** : Antigravity — Gemini 3.8 Flash (Medium)
+- **Mode actif** : Recherche web activée (`search_web`)
+- **Date** : 30 novembre 2026
+- **Prompt identique** : 
+  > *Le sujet est l'outil de compatibilité Proton sur linux. Fait une recherche sur le web pour avoir une idée de ce que c'est et comment cela fonctionne en bref.*
+
+#### Résumé de la réponse du second modèle
+Le second modèle a également fourni une synthèse structurée avec un diagramme d'architecture mettant en évidence les flux suivants :
+1. **Fondation Wine** : réimplémentation en espace utilisateur des DLL système Windows (Win32/Win64 vers appels système POSIX Linux), avec insistance sur les **préfixes Wine** isolés (`pfx` simulant un disque `C:` et une base de registre par jeu) et le support des anti-triches (Easy Anti-Cheat et BattlEye).
+2. **Couche graphique DXVK & VKD3D-Proton** : traduction de Direct3D 9/10/11 (DXVK) et Direct3D 12 (VKD3D-Proton) vers l'API Vulkan bas niveau, soulignant l'évitement du goulot d'étranglement historique d'OpenGL.
+3. **Sous-systèmes d'appoint** : audio via FAudio/WinePulse/PipeWire, gestion unifiée des contrôleurs via Steam Input/SDL (DirectInput/XInput), codecs vidéo via GStreamer, et mise en cache précompilée des shaders (*Shader Pre-caching*) pour éliminer le bégaiement graphique (*stuttering*).
+
+---
+
+### Analyse comparative : Modèle 1 (Gemini 4 Neon) vs Modèle 2 (Gemini 3.8 Flash)
+
+| Critère d'évaluation | Modèle 1 (Gemini 4 Neon) | Modèle 2 (Gemini 3.8 Flash) |
+| :--- | :--- | :--- |
+| **Pédagogie & Structure** | Structure en 6 briques claires avec schéma en pipeline séquentiel. | Structure modulaire mettant en parallèle graphismes, audio et entrée utilisateur. |
+| **Précision bas niveau (Noyau/CPU)** | **Supérieure** : détaille précisément la synchronisation multithread (`ESync`, `FSync` via futex2, et le pilote noyau `NTSync`). | Standard : mentionne la gestion multithread sans expliciter les modules d'ordonnancement noyau. |
+| **Pratique & Écosystème de jeu** | Mentionne GE-Proton et la base communautaire ProtonDB. | **Supérieure sur les freins réels** : met en lumière les anti-triches (EAC, BattlEye) et le système de pré-mise en cache des shaders de Steam. |
+| **Qualité des sources citées** | Noms de médias et forums pertinents (GamingOnLinux, Phoronix, ProtonDB), mais sans hyperliens précis vers les articles. | Sources web crawlées avec correspondances exactes, mais liens d'ancrage parfois redirigés via l'API de grounding. |
+
 ---
 
 ## 4. Source pivot
