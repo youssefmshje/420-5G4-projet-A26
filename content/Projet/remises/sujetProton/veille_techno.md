@@ -90,7 +90,15 @@ Le second modèle a également fourni une synthèse structurée avec un diagramm
 ---
 
 ## 4. Source pivot
-*(À compléter : identifier la ressource de référence centrale qui couvre le sujet en profondeur.)*
+
+### Ressource de référence identifiée
+La ressource centrale retenue comme source pivot est le dépôt GitHub officiel de Valve : **[ValveSoftware/Proton](https://github.com/ValveSoftware/Proton)**, en particulier :
+- son **`README.md`** (vue d'ensemble du projet, options de configuration au lancement et instructions de compilation),
+- ses **sous-modules Git** (`.gitmodules`, qui référencent directement les composants intégrés),
+- son **[Wiki officiel](https://github.com/ValveSoftware/Proton/wiki)** (guides techniques, exigences matérielles/logicielles et journal des versions),
+- ses **[Releases](https://github.com/ValveSoftware/Proton/releases)** (notes de version officielles détaillant les ajouts et correctifs récents).
+
+Les informations trouvés dans ce dépôt concorde avec les recherches des LLM, on y retrouve les mêmes données cohérentes. 
 
 ---
 
