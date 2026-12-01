@@ -118,4 +118,12 @@ J'ai choisi ces sources parce que ce sont toutes des documentations officielles 
 ---
 
 ## 6. Sources communautaires et veille continue
-*(À compléter : chaînes YouTube techniques, développeurs clés, sites spécialisés, dépôts GitHub/GitLab, flux RSS.)*
+
+Pour suivre les nouveautés de Proton sans tomber uniquement sur du contenu promotionnel, voici les sources communautaires et techniques que je peux suivre :
+
+- **Chaînes YouTube** : **[GamingOnLinux](https://www.youtube.com/@gamingonlinux)** (suivi indépendant des mises à jour de Proton et de SteamOS).
+- **Sites spécialisés (avec flux RSS)** : **[Phoronix](https://www.phoronix.com/)** pour les nouvelles techniques et les tests de performance (Mesa, Vulkan, noyau Linux, Proton) et **[GamingOnLinux](https://www.gamingonlinux.com/)** pour les nouvelles quotidiennes.
+- **Dépôts GitHub à suivre** : **[ValveSoftware/Proton](https://github.com/ValveSoftware/Proton/releases)** pour les versions officielles et **[GloriousEggroll/proton-ge-custom](https://github.com/GloriousEggroll/proton-ge-custom)** pour suivre les correctifs communautaires de GE-Proton.
+- **Communauté et retours d'expérience** : **[ProtonDB](https://www.protondb.com/)** pour voir l'état réel de la compatibilité des jeux 
+
+La communauté autour de Proton est très active, autant du côté des utilisateurs que des développeurs indépendants, ce qui montre que la technologie est bien vivante et continue d'évoluer rapidement.
