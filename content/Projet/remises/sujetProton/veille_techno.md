@@ -66,30 +66,52 @@ Au lieu d'émuler un CPU ou Windows au complet, Proton **traduit à la volée** 
 ## 3. Comparaison méthodologique
 
 ### Deuxième modèle testé
-- **Assistant / Modèle** : Antigravity — Gemini 3.8 Flash (Medium)
-- **Mode actif** : Recherche web activée (`search_web`)
+- **Assistant / Modèle** : GLM-5.3-Flash
+- **Mode actif** : Interface web
 - **Date** : 30 novembre 2026
 - **Prompt identique** : 
   > *Le sujet est l'outil de compatibilité Proton sur linux. Fait une recherche sur le web pour avoir une idée de ce que c'est et comment cela fonctionne en bref.*
 
 #### Réponse du second modèle
 
-{{% expand title="Voir la réponse du second modèle (Gemini 3.8 Flash)" %}}
-1. **Fondation Wine** : réimplémentation en espace utilisateur des DLL système Windows (Win32/Win64 vers appels système POSIX Linux), avec insistance sur les **préfixes Wine** isolés (`pfx` simulant un disque `C:` et une base de registre par jeu) et le support des anti-triches (Easy Anti-Cheat et BattlEye).
-2. **Couche graphique DXVK & VKD3D-Proton** : traduction de Direct3D 9/10/11 (DXVK) et Direct3D 12 (VKD3D-Proton) vers l'API Vulkan bas niveau, soulignant l'évitement du goulot d'étranglement historique d'OpenGL.
-3. **Sous-systèmes d'appoint** : audio via FAudio/WinePulse/PipeWire, gestion unifiée des contrôleurs via Steam Input/SDL (DirectInput/XInput), codecs vidéo via GStreamer, et mise en cache précompilée des shaders (*Shader Pre-caching*) pour éliminer le bégaiement graphique (*stuttering*).
+{{% expand title="Voir la réponse du second modèle (GLM-5.3-Flash)" %}}
+Voici un résumé de ce qu'est Proton et de son fonctionnement :
+Qu'est-ce que Proton ?
+
+Proton est un outil de compatibilité développé par Valve (avec des contributions de la communauté, notamment CodeWeavers) qui permet de faire tourner des jeux Windows sur Linux via Steam. Annoncé en août 2018, il est open source et disponible directement dans le client Steam : les utilisateurs n'ont qu'à cocher « Activer Steam Play » pour lancer des titres Windows normalement réservés à Windows.
+Comment ça fonctionne ?
+
+Proton repose sur plusieurs briques technologiques combinées :
+
+    Wine : une couche de compatibilité historique qui traduit à la volée les appels système Windows vers des équivalents Linux, permettant d'exécuter des programmes Windows sans machine virtuelle.
+    DXVK : un traducteur d'API graphiques qui convertit DirectX 9, 10 et 11 en Vulkan, l'API graphique native de Linux.
+    VKD3D-Proton : l'équivalent pour DirectX 12, également traduit vers Vulkan.
+    Des adaptations spécifiques : préchargement de bibliothèques, contrôle du版本 des dépendances, utilisation d'ESync/Fsync pour améliorer les performances, etc.
+
+En pratique, Proton met tout cela ensemble dans un paquet intégré à Steam, avec des versionnages réguliers (ex. Proton 10.0, 9.0…) et des variantes comme Proton Experimental pour les derniers jeux.
+Points importants
+
+    Performances : contrairement à une émulation classique, la traduction d'API offre souvent des performances proches de Windows, parfois même meilleures.
+    Anti-cheat : les jeux avec anti-triche au niveau noyau (ex. Easy Anti-Cheat, BattlEye) nécessitent que l'éditeur active le support Linux ; certains fonctionnent, d'autres non.
+    ProtonDB : un site communautaire où les joueurs partagent des rapports de compatibilité et des astuces pour chaque jeu.
+    Steam Deck : la console portable de Valve tourne sous SteamOS (Linux) et repose entièrement sur Proton — c'est un des grands moteurs de son développement.
+    ProtonGE : une version alternative maintenue par la communauté (GloriousEggroll) avec des correctifs additionnels pour certains jeux.
+
+En résumé, Proton est la couche de traduction « magique » de Valve qui a largement contribué à rendre le gaming sous Linux viable et grand public. Veux-tu que j'approfondisse un aspect en particulier (DXVK, anti-cheat, Steam Deck, installation…) ?
 {{% /expand %}}
 
 ---
 
-### Analyse comparative : Modèle 1 (Gemini 4 Neon) vs Modèle 2 (Gemini 3.8 Flash)
+### Analyse comparative : Modèle 1 (Gemini 4 Neon) vs Modèle 2 (GLM-5.3-Flash)
 
-| Critère d'évaluation | Modèle 1 (Gemini 4 Neon) | Modèle 2 (Gemini 3.8 Flash) |
+| Critère | Modèle 1 (Gemini 4 Neon) | Modèle 2 (GLM-5.3-Flash) |
 | :--- | :--- | :--- |
-| **Pédagogie & Structure** | Structure en 6 briques claires avec schéma en pipeline séquentiel. | Structure modulaire mettant en parallèle graphismes, audio et entrée utilisateur. |
-| **Précision bas niveau (Noyau/CPU)** | **Supérieure** : détaille précisément la synchronisation multithread (`ESync`, `FSync` via futex2, et le pilote noyau `NTSync`). | Standard : mentionne la gestion multithread sans expliciter les modules d'ordonnancement noyau. |
-| **Pratique & Écosystème de jeu** | Mentionne GE-Proton et la base communautaire ProtonDB. | **Supérieure sur les freins réels** : met en lumière les anti-triches (EAC, BattlEye) et le système de pré-mise en cache des shaders de Steam. |
-| **Qualité des sources citées** | Noms de médias et forums pertinents (GamingOnLinux, Phoronix, ProtonDB), mais sans hyperliens précis vers les articles. | Sans liens pour les sources |
+| **Clarté** | Très structuré avec un schéma visuel. | Simple à lire, style conversationnel sans schéma. |
+| **Détails techniques** | Très complet (DLL, shaders, audio, manettes, `NTSync`). | Basique (Wine, DXVK, VKD3D, `ESync`/`Fsync`)|
+| **Aspects pratiques** | Parle de GE-Proton, ProtonDB et Steam Deck. | Ajoute les **anti-triches** (EAC, BattlEye) et les versions de Proton. |
+| **Sources** | Donne le lien GitHub officiel et des noms de sites. | Aucune source ni lien donné. |
+
+**En résumé :** Le **Modèle 1** est meilleur pour comprendre comment Proton fonctionne en détail et vérifier l'information grâce aux sources. Le **Modèle 2** donne une bonne vue rapide pour un joueur (notamment sur les anti-triches), mais manque de précision et de sources.
 
 ---
 
