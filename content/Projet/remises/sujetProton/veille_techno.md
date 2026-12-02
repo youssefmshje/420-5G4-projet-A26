@@ -15,6 +15,7 @@ weight = 1
 
 ### Réponse générée
 
+{{% expand title="Voir la réponse générée (Gemini 4 Neon)" %}}
 #### Qu'est-ce que Proton ?
 
 **Proton** est une **couche de compatibilité open-source** développée par **Valve** (en collaboration avec CodeWeavers) et intégrée à Steam (Steam Play) ainsi qu'à SteamOS / Steam Deck. Elle permet d'exécuter des jeux et applications conçus pour Windows sur Linux, **sans émulation ni machine virtuelle**.
@@ -51,6 +52,7 @@ Au lieu d'émuler un CPU ou Windows au complet, Proton **traduit à la volée** 
 - Dépôt officiel Valve Proton : https://github.com/ValveSoftware/Proton
 - Articles techniques & presse Linux : GamingOnLinux, Phoronix, TechPowerUp, Linux Journal, Dev.to, Wikipédia (Proton)
 - Communauté : ProtonDB, forums Steam Community, Reddit (`r/linux_gaming`, `r/SteamDeck`)
+{{% /expand %}}
 
 ### Discussion critique de la réponse
 
@@ -70,11 +72,13 @@ Au lieu d'émuler un CPU ou Windows au complet, Proton **traduit à la volée** 
 - **Prompt identique** : 
   > *Le sujet est l'outil de compatibilité Proton sur linux. Fait une recherche sur le web pour avoir une idée de ce que c'est et comment cela fonctionne en bref.*
 
-#### Résumé de la réponse du second modèle
-Le second modèle a également fourni une synthèse structurée avec un diagramme d'architecture mettant en évidence les flux suivants :
+#### Réponse du second modèle
+
+{{% expand title="Voir la réponse du second modèle (Gemini 3.8 Flash)" %}}
 1. **Fondation Wine** : réimplémentation en espace utilisateur des DLL système Windows (Win32/Win64 vers appels système POSIX Linux), avec insistance sur les **préfixes Wine** isolés (`pfx` simulant un disque `C:` et une base de registre par jeu) et le support des anti-triches (Easy Anti-Cheat et BattlEye).
 2. **Couche graphique DXVK & VKD3D-Proton** : traduction de Direct3D 9/10/11 (DXVK) et Direct3D 12 (VKD3D-Proton) vers l'API Vulkan bas niveau, soulignant l'évitement du goulot d'étranglement historique d'OpenGL.
 3. **Sous-systèmes d'appoint** : audio via FAudio/WinePulse/PipeWire, gestion unifiée des contrôleurs via Steam Input/SDL (DirectInput/XInput), codecs vidéo via GStreamer, et mise en cache précompilée des shaders (*Shader Pre-caching*) pour éliminer le bégaiement graphique (*stuttering*).
+{{% /expand %}}
 
 ---
 
@@ -85,7 +89,7 @@ Le second modèle a également fourni une synthèse structurée avec un diagramm
 | **Pédagogie & Structure** | Structure en 6 briques claires avec schéma en pipeline séquentiel. | Structure modulaire mettant en parallèle graphismes, audio et entrée utilisateur. |
 | **Précision bas niveau (Noyau/CPU)** | **Supérieure** : détaille précisément la synchronisation multithread (`ESync`, `FSync` via futex2, et le pilote noyau `NTSync`). | Standard : mentionne la gestion multithread sans expliciter les modules d'ordonnancement noyau. |
 | **Pratique & Écosystème de jeu** | Mentionne GE-Proton et la base communautaire ProtonDB. | **Supérieure sur les freins réels** : met en lumière les anti-triches (EAC, BattlEye) et le système de pré-mise en cache des shaders de Steam. |
-| **Qualité des sources citées** | Noms de médias et forums pertinents (GamingOnLinux, Phoronix, ProtonDB), mais sans hyperliens précis vers les articles. | Sources web crawlées avec correspondances exactes, mais liens d'ancrage parfois redirigés via l'API de grounding. |
+| **Qualité des sources citées** | Noms de médias et forums pertinents (GamingOnLinux, Phoronix, ProtonDB), mais sans hyperliens précis vers les articles. | Sans liens pour les sources |
 
 ---
 
@@ -94,7 +98,6 @@ Le second modèle a également fourni une synthèse structurée avec un diagramm
 ### Ressource de référence identifiée
 La ressource centrale retenue comme source pivot est le dépôt GitHub officiel de Valve : **[ValveSoftware/Proton](https://github.com/ValveSoftware/Proton)**, en particulier :
 - son **`README.md`** (vue d'ensemble du projet, options de configuration au lancement et instructions de compilation),
-- ses **sous-modules Git** (`.gitmodules`, qui référencent directement les composants intégrés),
 - son **[Wiki officiel](https://github.com/ValveSoftware/Proton/wiki)** (guides techniques, exigences matérielles/logicielles et journal des versions),
 - ses **[Releases](https://github.com/ValveSoftware/Proton/releases)** (notes de version officielles détaillant les ajouts et correctifs récents).
 
