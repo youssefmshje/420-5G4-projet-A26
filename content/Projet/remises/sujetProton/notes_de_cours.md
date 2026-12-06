@@ -14,7 +14,7 @@ Proton est un ensemble d'outils open source que Valve rassemble et intègre dans
 
 Pour bien comprendre Proton, il faut le comparer à une machine virtuelle et à un émulateur.
 
-Premièrement, une machine virtuelle, comme VirtualBox ou QEMU, simule un ordinateur au complet dans lequel on installe Windows avec son propre noyau. Cela prend beaucoup de RAM et de CPU, en plus de demander une licence Windows et une configuration complexe pour la carte graphique. Deuxièmement, un émulateur simule une autre architecture, par exemple un processeur ARM sur un PC x86, en traduisant chaque instruction CPU, ce qui réduit beaucoup les performances.
+Premièrement, une machine virtuelle, comme VirtualBox ou VMware, simule un ordinateur au complet dans lequel on installe Windows avec son propre noyau. Cela prend beaucoup de RAM et de CPU, en plus de demander une licence Windows et une configuration complexe pour la carte graphique. Deuxièmement, un émulateur simule une autre architecture. Par exemple, un processeur ARM sur un PC x86 traduit chaque instruction CPU ce qui réduit beaucoup les performances.
 
 De son côté, Proton est une **couche de compatibilité**. Cela veut dire que l'on ne simule ni un ordinateur ni un processeur, étant donné que sur un PC x86_64, notre processeur comprend déjà les instructions d'un fichier `.exe`. Proton va simplement traduire à la volée les appels faits à Windows vers leurs équivalents Linux. C'est pourquoi les performances restent très proches de celles sur Windows.
 
@@ -42,6 +42,7 @@ Quand on lance une application Windows avec Proton, ses demandes passent par plu
                     ▼
                [ Matériel ]
 ```
+Schéma réalisé à l'aide d'un LLM.
 
 En plus de Wine et des traducteurs graphiques, Proton inclut aussi des outils pour l'audio (FAudio), la vidéo (GStreamer) ou encore les manettes grâce à Steam Input. Bref, chaque composant gère une partie précise du système Windows.
 
