@@ -8,6 +8,45 @@ Proton est projet développé par Valve. Il permet d'exécuter des applications 
 
 ## 2. Architecture globale de Proton
 
+Proton est un ensemble d'outils open source que Valve rassemble et intègre dans Steam afin de faire fonctionner des applications Windows sur Linux. En effet, au lieu de créer un programme à partir de zéro, Valve se base sur plusieurs projets existants qui travaillent ensemble.
+
+### Différence entre couche de compatibilité, émulation et machine virtuelle
+
+Pour bien comprendre Proton, il faut le comparer à une machine virtuelle et à un émulateur.
+
+Premièrement, une machine virtuelle, comme VirtualBox ou QEMU, simule un ordinateur au complet dans lequel on installe Windows avec son propre noyau. Cela prend beaucoup de RAM et de CPU, en plus de demander une licence Windows et une configuration complexe pour la carte graphique. Deuxièmement, un émulateur simule une autre architecture, par exemple un processeur ARM sur un PC x86, en traduisant chaque instruction CPU, ce qui réduit beaucoup les performances.
+
+De son côté, Proton est une **couche de compatibilité**. Cela veut dire que l'on ne simule ni un ordinateur ni un processeur, étant donné que sur un PC x86_64, notre processeur comprend déjà les instructions d'un fichier `.exe`. Proton va simplement traduire à la volée les appels faits à Windows vers leurs équivalents Linux. C'est pourquoi les performances restent très proches de celles sur Windows.
+
+### Vue d'ensemble des composants
+
+Quand on lance une application Windows avec Proton, ses demandes passent par plusieurs couches :
+
+```text
+[ Application / Jeu Windows (.exe) ]
+                 │  (Appels Win32 + Direct3D)
+                 ▼
+┌───────────────────────────────────────────────────┐
+│                      Proton                       │
+│   ┌──────────┐    ┌────────────┐    ┌──────────┐  │
+│   │   Wine   │    │    DXVK    │    │  VKD3D-  │  │
+│   │  (Win32) │    │ (DX 8-11)  │    │  Proton  │  │
+│   └────┬─────┘    └─────┬──────┘    │  (DX 12) │  │
+│        │                └─────┬─────┴────┘        │
+└────────┼──────────────────────┼───────────────────┘
+         │ (POSIX)              │ (Vulkan)
+         ▼                      ▼
+[ Noyau Linux ]        [ Pilotes GPU Linux (Mesa / NVIDIA) ]
+         │                      │
+         └──────────┬───────────┘
+                    ▼
+               [ Matériel ]
+```
+
+En plus de Wine et des traducteurs graphiques, Proton inclut aussi des outils pour l'audio (FAudio), la vidéo (GStreamer) ou encore les manettes grâce à Steam Input. Bref, chaque composant gère une partie précise du système Windows.
+
+> [!info]
+> Dans Steam, Proton s'exécute dans un environnement isolé appelé **Steam Linux Runtime** (basé sur *pressure-vessel*). C'est pourquoi une application va toujours utiliser les mêmes bibliothèques Linux, peu importe la distribution comme Ubuntu, Fedora ou encore SteamOS.
 
 ## 3. La fondation : Wine et les appels système
 
