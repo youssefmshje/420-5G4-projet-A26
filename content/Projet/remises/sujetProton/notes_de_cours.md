@@ -50,14 +50,35 @@ En plus de Wine et des traducteurs graphiques, Proton inclut aussi des outils po
 > Dans Steam, Proton s'exécute dans un environnement isolé appelé **Steam Linux Runtime** (basé sur *pressure-vessel*). C'est pourquoi une application va toujours utiliser les mêmes bibliothèques Linux, peu importe la distribution comme Ubuntu, Fedora ou encore SteamOS.
 
 ## 3. La fondation : Wine et les appels système
-La base sur laquelle Proton repose est **Wine** (*Wine Is Not an Emulator*), un projet open source qui permet d'exécuter des programmes Windows sous Linux.
+
+Proton repose sur **Wine** (*Wine Is Not an Emulator*). C'est un projet open source qui permet de lancer des programmes Windows sur Linux.
 
 ### Traduction des appels système et des DLL
 
-En temps normal, une application Windows ne parle pas directement au matériel. En effet, celle-ci passe par des bibliothèques Windows appelées **DLL** (*Dynamic Link Libraries*), comme `kernel32.dll`, `ntdll.dll` ou encore `user32.dll`, afin de lire un fichier, allouer de la mémoire ou ouvrir une fenêtre.
+En temps normal, une application Windows ne parle pas directement au matériel. Elle passe plutôt par des bibliothèques Windows appelées **DLL** (*Dynamic Link Libraries*). Par exemple, elle va utiliser `kernel32.dll` ou `user32.dll` pour lire un fichier ou ouvrir une fenêtre.
 
-Cependant, ces DLL n'existent pas sur Linux, puisque le noyau Linux utilise l'interface **POSIX** (`open`, `read`, `mmap`, etc.) alors que Windows utilise l'API Win32/NT. Pour régler cela, Wine réimplémente ces DLL en code natif Linux. C'est comme si l'on avait un traducteur en temps réel : par exemple, quand un `.exe` demande à `kernel32.dll` d'ouvrir un fichier, Wine convertit la demande en appel POSIX vers le noyau Linux. Pour les fenêtres, celui-ci communique avec X11 ou Wayland.
+Ces DLL n'existent pas sous Linux. Le noyau Linux fonctionne avec l'interface **POSIX** (avec des appels comme `open` ou `read`) alors que Windows utilise l'API Win32/NT. Wine règle ce problème en recréant ces DLL directement pour Linux. C'est un peu comme un traducteur en temps réel. Quand un fichier `.exe` demande à `kernel32.dll` d'ouvrir un fichier, Wine transforme cette demande en appel POSIX pour le noyau Linux. Pour afficher les fenêtres, il passe ensuite par X11 ou Wayland.
 
+### Le préfixe Wine (`pfx`)
+
+Un logiciel Windows s'attend toujours à trouver un disque `C:`. Il a aussi besoin des dossiers habituels comme `Program Files` ou `Windows/System32` et d'une base de registre. C'est pourquoi Proton crée un dossier isolé pour chaque application. On appelle ce dossier un **préfixe Wine** et il se trouve dans `steamapps/compatdata/<AppID>/pfx/` :
+
+```text
+pfx/
+├── dosdevices/
+├── drive_c/
+├── system.reg
+└── user.reg
+```
+
+- `dosdevices/` : contient les liens vers les lecteurs virtuels (`c:` vers `drive_c` et `z:` vers `/`).
+- `drive_c/` : représente une fausse partition `C:` qui contient `Program Files` et les dossiers utilisateurs.
+- `system.reg` et `user.reg` : sont des fichiers texte qui remplacent le registre Windows.
+
+On remarque que cet isolement ressemble beaucoup aux conteneurs Docker. Si un jeu installe une ancienne version de Visual C++ ou modifie le registre, il ne va pas briser les autres applications.
+
+> [!tip]
+> Si une application ne démarre plus à cause d'une mauvaise configuration, on peut supprimer son dossier `pfx`. Proton va simplement en recréer un neuf au prochain lancement. Il faut quand même faire attention aux sauvegardes locales dans `drive_c/users/steamuser/` qui seront effacées.
 
 ## 4. La traduction graphique vers Vulkan
 
