@@ -50,6 +50,13 @@ En plus de Wine et des traducteurs graphiques, Proton inclut aussi des outils po
 > Dans Steam, Proton s'exécute dans un environnement isolé appelé **Steam Linux Runtime** (basé sur *pressure-vessel*). C'est pourquoi une application va toujours utiliser les mêmes bibliothèques Linux, peu importe la distribution comme Ubuntu, Fedora ou encore SteamOS.
 
 ## 3. La fondation : Wine et les appels système
+La base sur laquelle Proton repose est **Wine** (*Wine Is Not an Emulator*), un projet open source qui permet d'exécuter des programmes Windows sous Linux.
+
+### Traduction des appels système et des DLL
+
+En temps normal, une application Windows ne parle pas directement au matériel. En effet, celle-ci passe par des bibliothèques Windows appelées **DLL** (*Dynamic Link Libraries*), comme `kernel32.dll`, `ntdll.dll` ou encore `user32.dll`, afin de lire un fichier, allouer de la mémoire ou ouvrir une fenêtre.
+
+Cependant, ces DLL n'existent pas sur Linux, puisque le noyau Linux utilise l'interface **POSIX** (`open`, `read`, `mmap`, etc.) alors que Windows utilise l'API Win32/NT. Pour régler cela, Wine réimplémente ces DLL en code natif Linux. C'est comme si l'on avait un traducteur en temps réel : par exemple, quand un `.exe` demande à `kernel32.dll` d'ouvrir un fichier, Wine convertit la demande en appel POSIX vers le noyau Linux. Pour les fenêtres, celui-ci communique avec X11 ou Wayland.
 
 
 ## 4. La traduction graphique vers Vulkan
