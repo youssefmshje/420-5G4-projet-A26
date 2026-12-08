@@ -135,3 +135,49 @@ Mesurer le temps de démarrage approximatif, l'espace disque utilisé et la mém
 | Utilisation mémoire RAM | | |
 | Accès aux fichiers du système | | |
 | Apparence et intégration au bureau | | |
+
+### Exercice 4 : Observer les limites de Proton
+
+1. **Test d'isolement du préfixe** : créer une seconde bouteille nommée `AtelierTest` dans Bottles avec le même runner.
+2. Lancer `~/atelier-proton/notepadpp/notepad++.exe` depuis `AtelierTest` et essayer d'ouvrir `C:\test_proton.txt`.
+3. **Analyse des limites** : répondre aux trois questions ci-dessous à partir de vos tests et des notes de cours :
+   - Pourquoi votre fichier `test_proton.txt` n'est-il plus visible dans la bouteille `AtelierTest` ?
+   - Pourquoi un jeu compétitif comme Valorant ne fonctionne-t-il pas sous Proton alors qu'un jeu utilisant Easy Anti-Cheat peut fonctionner ?
+   - Que se passe-t-il si un étudiant essaie de lancer un jeu 3D récent avec Proton sur une vieille carte graphique qui ne supporte pas bien Vulkan ?
+
+## Corrigé des exercices
+
+{{% expand title="Afficher le corrigé complet" %}}
+
+### Corrigé de l'exercice 1
+
+- Le fichier `C:\test_proton.txt` se trouve dans `~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton/drive_c/test_proton.txt`. En effet, le lecteur `C:` de Windows est simplement un lien vers le dossier `drive_c` à l'intérieur de la bouteille.
+- On remarque que le dossier `notepadpp` pèse seulement environ 10 à 15 Mo alors que la bouteille `AtelierProton` dépasse souvent 300 à 500 Mo. Cette différence s'explique par le fait que Bottles et Proton créent un faux environnement Windows complet avec les DLL Wine, les dossiers système et les fichiers de registre dans chaque bouteille.
+
+### Corrigé de l'exercice 2
+
+- **DXVK** traduit les appels graphiques Direct3D 8 à 11 vers Vulkan et **VKD3D** s'occupe de Direct3D 12 vers Vulkan. La synchronisation **Esync** ou **Fsync** évite de ralentir le CPU en contournant `wineserver` dans les programmes qui utilisent plusieurs threads.
+- Notepad++ fonctionne toujours sans **DXVK**, car c'est une application bureautique simple qui n'utilise pas de rendu 3D Direct3D. Wine seul suffit donc pour afficher sa fenêtre sous Linux.
+
+### Corrigé de l'exercice 3
+
+Les valeurs exactes varient selon l'ordinateur, mais on observe généralement les résultats suivants :
+
+| Critère | Notepad++ via Bottles et Proton | Éditeur natif Linux |
+| :--- | :--- | :--- |
+| Temps de démarrage au premier lancement | Lent, souvent 5 à 15 secondes pour créer la bouteille | Quasi instantané, moins d'une seconde |
+| Temps de démarrage aux lancements suivants | Moyen, environ 1 à 3 secondes | Quasi instantané |
+| Espace disque utilisé | Élevé, environ 300 à 500 Mo pour la bouteille | Très faible, quelques mégaoctets seulement |
+| Utilisation mémoire RAM | Plus élevée, car Wine et `wineserver` tournent en arrière-plan | Faible, un seul processus natif |
+| Accès aux fichiers du système | Passe par les faux lecteurs `C:` et `Z:` | Accès direct à l'arborescence Linux `/` |
+| Apparence et intégration au bureau | Style visuel Windows, thème différent de celui d'Ubuntu | Intégration complète avec le thème et les raccourcis Linux |
+
+Bref, une application native reste plus légère et plus rapide au démarrage. Par contre, Bottles avec Proton permet de lancer un logiciel Windows absent de Linux sans installer de machine virtuelle ni créer de compte Steam.
+
+### Corrigé de l'exercice 4
+
+- Le fichier `test_proton.txt` n'est pas visible dans `AtelierTest`, car chaque bouteille possède son propre préfixe isolé avec un disque `C:` séparé. Si on supprime une bouteille sans copier ses données, on perd donc les fichiers enregistrés dans son `drive_c`.
+- Un jeu comme Valorant utilise un logiciel anti-triche conçu uniquement pour le noyau Windows, donc Proton ne peut pas le faire tourner sous Linux. Pour Easy Anti-Cheat ou BattlEye, Proton les prend déjà en charge. Cependant, le studio du jeu doit quand même activer explicitement le support Linux.
+- Sur une vieille carte graphique sans bon support Vulkan, DXVK et VKD3D risquent d'échouer ou d'être instables. Il faut alors désactiver DXVK pour revenir vers OpenGL, ce qui réduit beaucoup les performances dans les jeux 3D récents.
+
+{{% /expand %}}
