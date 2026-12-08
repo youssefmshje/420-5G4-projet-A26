@@ -85,3 +85,38 @@ Attendre quelques secondes pendant que Bottles initialise le préfixe Wine.
 2. Cliquer sur **Exécuter un exécutable**.
 3. Sélectionner le fichier `~/atelier-proton/notepadpp/notepad++.exe`.
 4. Une fois Notepad++ ouvert, écrire une courte phrase dedans et enregistrer le fichier sous `C:\test_proton.txt`. Fermer ensuite l'application.
+
+## Étape 3 : Exercices pratiques
+
+### Exercice 1 : Explorer le préfixe Wine créé par Bottles
+
+Chaque bouteille créée dans Bottles correspond à un préfixe Wine isolé stocké dans `~/.var/app/com.usebottles.bottles/data/bottles/bottles/`.
+
+1. Lister le contenu de votre bouteille dans le terminal :
+
+```bash
+ls -la ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton/
+```
+
+2. Retrouver le fichier `test_proton.txt` enregistré dans Notepad++ à partir du terminal Linux.
+3. Comparer la taille du dossier de Notepad++ et la taille de votre bouteille :
+
+```bash
+du -sh ~/atelier-proton/notepadpp
+du -sh ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton
+```
+
+**Questions :**
+- Dans quel chemin exact sur Linux se retrouve votre fichier `C:\test_proton.txt` ?
+- Que remarquez-vous en comparant la taille de `notepadpp` et celle de la bouteille `AtelierProton` ? Pourquoi existe-t-il une si grande différence ?
+
+### Exercice 2 : Observer les composants de Proton dans Bottles
+
+1. Dans Bottles, ouvrir la bouteille `AtelierProton` puis aller dans **Paramètres**.
+2. Repérer les composants vus dans les notes de cours : **DXVK**, **VKD3D**, **Synchronisation** et **Variables d'environnement**.
+3. Ouvrir la section **Variables d'environnement** et ajouter une variable nommée `DXVK_HUD` avec la valeur `fps`.
+4. Essayer ensuite de désactiver temporairement **DXVK** et relancer `notepad++.exe`.
+
+**Questions :**
+- À quoi servent les options **DXVK**, **VKD3D** et la synchronisation **Esync** ou **Fsync** visibles dans Bottles ?
+- Pourquoi Notepad++ continue-t-il de fonctionner normalement même lorsque **DXVK** est désactivé ?
