@@ -49,3 +49,39 @@ flatpak install flathub net.davidotek.pupgui2 -y
 > [!info]
 > Si vous ne voulez pas installer ProtonUp-Qt, vous pouvez aussi utiliser **Soda** directement dans Bottles. C'est le runner par défaut de Bottles et il est déjà basé sur Proton.
 
+## Étape 2 : Créer une bouteille et lancer une application Windows
+
+Pour tester Proton sans télécharger un gros jeu, on va utiliser **Notepad++** en version portable. C'est un éditeur de texte Windows léger qui pèse seulement quelques mégaoctets.
+
+### 2.1 Télécharger Notepad++
+
+Créer un dossier de travail et télécharger la version portable 64 bits de Notepad++ :
+
+```bash
+mkdir -p ~/atelier-proton
+cd ~/atelier-proton
+curl -L -o npp.zip https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.7.5/npp.8.7.5.portable.x64.zip
+unzip npp.zip -d ~/atelier-proton/notepadpp
+```
+
+### 2.2 Créer une bouteille dans Bottles
+
+1. Lancer Bottles depuis le menu d'applications ou avec le terminal :
+
+```bash
+flatpak run com.usebottles.bottles
+```
+
+2. Cliquer sur **Créer une nouvelle bouteille**.
+3. Donner le nom `AtelierProton` à la bouteille.
+4. Choisir l'environnement **Jeux** afin que les options graphiques comme DXVK et VKD3D soient déjà activées.
+5. Sélectionner votre runner **GE-Proton** ou **Soda**, puis cliquer sur **Créer**.
+
+Attendre quelques secondes pendant que Bottles initialise le préfixe Wine.
+
+### 2.3 Lancer Notepad++
+
+1. Ouvrir la bouteille `AtelierProton`.
+2. Cliquer sur **Exécuter un exécutable**.
+3. Sélectionner le fichier `~/atelier-proton/notepadpp/notepad++.exe`.
+4. Une fois Notepad++ ouvert, écrire une courte phrase dedans et enregistrer le fichier sous `C:\test_proton.txt`. Fermer ensuite l'application.
