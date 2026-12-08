@@ -120,3 +120,18 @@ du -sh ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton
 **Questions :**
 - À quoi servent les options **DXVK**, **VKD3D** et la synchronisation **Esync** ou **Fsync** visibles dans Bottles ?
 - Pourquoi Notepad++ continue-t-il de fonctionner normalement même lorsque **DXVK** est désactivé ?
+
+### Exercice 3 : Tableau de comparaison
+
+Ouvrir maintenant l'éditeur de texte natif de votre système Ubuntu comme `gnome-text-editor` ou `gedit`, puis le comparer avec Notepad++ lancé dans Bottles.
+
+Mesurer le temps de démarrage approximatif, l'espace disque utilisé et la mémoire RAM consommée avec le Moniteur système ou la commande `ps`. Compléter ensuite le tableau suivant :
+
+| Critère | Notepad++ via Bottles et Proton | Éditeur natif Linux |
+| :--- | :--- | :--- |
+| Temps de démarrage au premier lancement | | |
+| Temps de démarrage aux lancements suivants | | |
+| Espace disque utilisé | | |
+| Utilisation mémoire RAM | | |
+| Accès aux fichiers du système | | |
+| Apparence et intégration au bureau | | |
