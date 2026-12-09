@@ -51,7 +51,7 @@ En plus de Wine et des traducteurs graphiques, Proton inclut aussi des outils po
 
 ## 3. La fondation : Wine et les appels système
 
-Proton repose sur **Wine** (*Wine Is Not an Emulator*). C'est un projet open source qui permet de lancer des programmes Windows sur Linux.
+Proton repose sur **Wine**. C'est un projet open source qui permet de lancer des programmes Windows sur Linux.
 
 ### Traduction des appels système et des DLL
 
